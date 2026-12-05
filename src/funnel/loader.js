@@ -514,8 +514,11 @@
         /* The CRM only hears about him once he has given an email. An abandon carries a
            name and nothing to match on, and a CRM full of names with nothing on them is
            worse than useless. The sheet still gets it, marked abandon, for drop-off counts. */
-        if(flat.email) return RZ.post(flat, !!keepalive || p.event==='vsl_click' || p.event==='abandon');
+        /* Both, not either: the `return` added on 2026-10-04 to hand back the CRM promise
+           also skipped the sheet for every man who gave an email, so only abandons landed. */
+        var crm = flat.email ? RZ.post(flat, !!keepalive || p.event==='vsl_click' || p.event==='abandon') : undefined;
         RZ.sheet(flat);
+        if(flat.email) return crm;
       };
 
       /* the spreadsheet. same row, sent alongside, so the marketing question
