@@ -425,7 +425,7 @@
         /* 3. THE SPREADSHEET. Optional, free, and the one that answers "what do most men say".
            A Google Apps Script web app URL. One row per completed quiz, readable answers.
            Leave empty and nothing is sent. Setup is four clicks, ask me for the script. */
-        SHEET : 'https://script.google.com/macros/s/AKfycbwVr6eQLiZ3ZSdR84skU4DwvlssFPyaLbPfpjwvomDhl-nixiElpIOXrgZ3hJMpNnVe/exec',
+        SHEET : 'https://script.google.com/macros/s/AKfycbyoGRdNCVhqbM0ywlHLclFP1dFwVC5UGEhl8VJxIXmRyENNt9F5Uu58_2F3r4ZipdmRYw/exec',
 
         /* 3b. THE CALENDAR. The booking widget's own link, from GHL > Calendars > share.
            With this set, a booking button opens the calendar itself in an overlay and does not
