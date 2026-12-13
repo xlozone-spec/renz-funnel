@@ -235,7 +235,7 @@
     }catch(e){}
 
     /* ---------- the film. paste the whole Wistia snippet or just the media id ---------- */
-    var THANKS_WISTIA = '<wistia-player media-id="7ehs06hu2p" aspect="1.5434083601286173"></wistia-player>';
+    var THANKS_WISTIA = '<wistia-player media-id="9nbcoficph" aspect="1.7777777777777777"></wistia-player>';
     try{(function(){
       var raw=String(THANKS_WISTIA||'').trim(); if(!raw) return;
       /* a stand in that was never his film: one of these is an unrelated tutorial that

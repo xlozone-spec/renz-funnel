@@ -348,7 +348,7 @@
         /* 4. THE FILM. Paste the Wistia media ID and it replaces the placeholder.
            In Wistia the ID is the last part of the video URL, e.g. abc123xyz9.
            Leave empty and the page shows the placeholder frame instead. */
-        WISTIA : '<wistia-player media-id="wai638s3ie" aspect="1.5434083601286173"></wistia-player>',
+        WISTIA : '<wistia-player media-id="lu2eclwh3s" aspect="1.7777777777777777"></wistia-player>',
         /* =============================================================================== */
 
         /* every answer, in the words he actually read, so a smart list column means something */
