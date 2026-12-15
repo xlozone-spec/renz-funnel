@@ -375,6 +375,14 @@
         p.setAttribute('playback-rate-control','false');
         p.setAttribute('play-suspended-off-screen','false');
         p.setAttribute('silent-autoplay','allow');
+        /* bare minimum on the player: the big play button, play/pause on the bar, settings */
+        p.setAttribute('big-play-button','true');
+        p.setAttribute('play-pause-control','true');
+        p.setAttribute('settings-control','true');
+        p.setAttribute('volume-control','false');
+        p.setAttribute('fullscreen-control','false');
+        p.setAttribute('quality-control','false');
+        p.setAttribute('copy-link-and-thumbnail','false');
         var bar=document.createElement('div'); bar.className='rzvp'; bar.innerHTML='<i></i>';
         box.appendChild(bar);
         var fill=bar.firstChild, playing=false, began=false, tried=false;
@@ -390,7 +398,7 @@
           try{
             var sr=p.shadowRoot; if(!sr || sr.getElementById('rz-nocap')) return;
             var st=document.createElement('style'); st.id='rz-nocap';
-            st.textContent='.w-captions,.w-captions-window,.w-captions-box{display:none!important}';
+            st.textContent='.w-captions,.w-captions-window,.w-captions-box,[class*="w-captions"]{display:none!important}';
             sr.appendChild(st);
           }catch(e){}
         }
