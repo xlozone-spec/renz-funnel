@@ -2880,7 +2880,7 @@
     ];
     /* ===================================================================== */
     var TESTIMONIALS = [                     /* {wistia|iframe|file, poster, who, what}. empty = the section never renders */
-      {wistia:'52fkalu0jh', who:'Will Courtney', what:'Willionaire'}
+      {wistia:'52fkalu0jh', who:'Will Courtney', what:'Owner of a private members club'}
     ];
 
     /* Stand in answers, so the page can be read in full without coming through the quiz.
