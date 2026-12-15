@@ -4672,7 +4672,7 @@
           try{
             var sr=p.shadowRoot; if(!sr || sr.getElementById('rz-nocap')) return;
             var st=document.createElement('style'); st.id='rz-nocap';
-            st.textContent='.w-captions,.w-captions-window,.w-captions-box,[class*="w-captions"],.w-wistia-logo,button[aria-label="Show captions menu"],button[aria-label="Open chapters"],.w-bottom-bar button[aria-label^="Pause"],.w-bottom-bar button[aria-label^="Play"]{display:none!important}';
+            st.textContent='.w-captions-window,.w-captions-box,.w-captions-line{display:none!important}';
             sr.appendChild(st);
           }catch(e){}
         }
@@ -4694,7 +4694,11 @@
             try{ if(p.state!=='playing' && !began){ p.muted=true; p.play(); } }catch(e){}
           },4000);
         }
-        function ready(cb){ var n=0; (function w(){ hideCaps(); if(dur()) cb(); else if(n++<160) setTimeout(w,250); })(); }
+        /* the controls are taken out properly, so the bar closes up around the two left
+           (hiding them with CSS left the bar the width it was with six buttons in it) */
+        var OFF=['captionsButton','captions','chaptersButton','chapters','wistiaLogo','logo','playPauseButton','playbarPlayButton','smallPlayButton'];
+        function trim(){ OFF.forEach(function(n){ try{ var r=p.disableControl(n); if(r&&r.catch) r.catch(function(){}); }catch(e){} }); }
+        function ready(cb){ var n=0; (function w(){ hideCaps(); if(dur()){ trim(); setTimeout(trim,1500); cb(); } else if(n++<160) setTimeout(w,250); })(); }
         ready(function(){
           if(!('IntersectionObserver' in window)){ start(); return; }
           var io=new IntersectionObserver(function(es){
