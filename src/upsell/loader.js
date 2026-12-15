@@ -299,7 +299,7 @@
         p.setAttribute('media-id', MEDIA);
         var box = slot.parentNode;
         box.replaceChild(p, slot);
-        rzVsl(p, box);
+        rzVsl(p, (box.closest && box.closest('.film')) || box);
         if (!document.querySelector('script[src*="player.js"]')){
           var s = document.createElement('script');
           s.src = 'https://fast.wistia.com/player.js';
