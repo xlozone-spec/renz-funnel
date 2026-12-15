@@ -2783,7 +2783,9 @@
       */
     ];
     /* ===================================================================== */
-    var TESTIMONIALS = [];                   /* {iframe|file, poster, who, what}. empty = the section never renders */
+    var TESTIMONIALS = [                     /* {wistia|iframe|file, poster, who, what}. empty = the section never renders */
+      {wistia:'52fkalu0jh', who:'Will Courtney', what:'Willionaire'}
+    ];
 
     /* Stand in answers, so the page can be read in full without coming through the quiz.
        A real visitor's own answers always win over these. SET THIS TO null BEFORE YOU SHIP,
@@ -4386,15 +4388,38 @@
       if(!TESTIMONIALS.length){ var psx=$('proofstrip'); if(psx) psx.hidden=true; return; }
       var list = TESTIMONIALS;
       track.innerHTML = list.map(function(t){
-        var inner = t.iframe ? '<iframe src="'+esc(t.iframe)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(t.who||'A story')+'"></iframe>'
+        var inner = t.wistia ? '<wistia-player media-id="'+esc(t.wistia)+'" aspect="1.7777777777777777" rounded-player="0" transparent-letterbox="true" playback-rate-control="false" volume-control="true" fullscreen-control="true" settings-control="true" quality-control="true" copy-link-and-thumbnail="false"></wistia-player>'
+                  : t.iframe ? '<iframe src="'+esc(t.iframe)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(t.who||'A story')+'"></iframe>'
                   : t.file   ? '<video src="'+esc(t.file)+'" controls playsinline preload="metadata"'+(t.poster?' poster="'+esc(t.poster)+'"':'')+'></video>'
                   : '<div class="ph"><i></i></div>';
         var cap = (t.who||t.what) ? '<span class="cap"><b>'+esc(t.who||'')+'</b>'+esc(t.what||'')+'</span>' : '';
-        return '<div class="tv">'+inner+cap+'</div>';
+        return t.wistia ? '<div class="tv tvw"><div class="tvf">'+inner+'</div>'+cap+'</div>' : '<div class="tv">'+inner+cap+'</div>';
       }).join('');
       /* a clone of the first story sits after the last one. when the track reaches it we
          snap back with the transition off, so it only ever moves one way and never ends. */
       var n=list.length, at=0, sliding=false;
+      /* Wistia stories: same trimmed player as the VSLs (no logo, no captions overlay, no chapters) */
+      try{
+        if(list.some(function(t){ return t.wistia; })){
+          if(!document.querySelector('script[src*="fast.wistia.com/player.js"]')){
+            var wjs=document.createElement('script'); wjs.src='https://fast.wistia.com/player.js'; wjs.async=true; document.head.appendChild(wjs);
+          }
+          [].forEach.call(track.querySelectorAll('wistia-player'),function(wp){
+            var tries=0;(function trimT(){
+              try{
+                var sr=wp.shadowRoot;
+                if(sr && !sr.getElementById('rz-nocap')){ var st=document.createElement('style'); st.id='rz-nocap';
+                  st.textContent='.w-captions-window,.w-captions-box,.w-captions-line{display:none!important}'; sr.appendChild(st); }
+                if(+wp.duration>0){ ['captionsButton','captions','chaptersButton','chapters','wistiaLogo','logo'].forEach(function(c){
+                  try{ var r=wp.disableControl(c); if(r&&r.catch) r.catch(function(){}); }catch(e){} }); if(tries<200){ tries+=20; } }
+              }catch(e){}
+              if(tries++<200) setTimeout(trimT,300);
+            })();
+          });
+        }
+      }catch(e){}
+      /* one story: nothing to move to, so no arrow and no loop */
+      if(n<2){ if(next) next.hidden=true; return; }
       track.insertAdjacentHTML('beforeend', track.firstElementChild.outerHTML);
       function place(i,animate){
         track.style.transition = animate ? '' : 'none';

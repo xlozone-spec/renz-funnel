@@ -2009,3 +2009,12 @@ body:has(#rz-page) .c-column:has(#rz-page)>.inner{padding-top:0!important;margin
 #rz-page .adds-note{margin:var(--s4) auto 0;max-width:34ch;font:400 15px/24px var(--text);
  color:var(--graphite);text-align:center;text-wrap:balance}
 #rz-page .adds-note b{color:var(--ink);font-weight:700}
+
+/* a Wistia story is landscape: the film on top, the name under it rather than over his face */
+#rz-page .reel-track .tv.tvw{aspect-ratio:auto;max-height:none;background:transparent;overflow:visible}
+#rz-page .reel-track .tv.tvw .tvf{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px;
+ -webkit-mask-image:-webkit-radial-gradient(white,black);background:var(--ink)}
+#rz-page .reel-track .tv.tvw .tvf wistia-player{position:absolute;inset:0;width:100%;height:100%;display:block}
+#rz-page .reel-track .tv.tvw .cap{position:static;background:none;padding:12px 2px 0;color:var(--graphite);text-align:center}
+#rz-page .reel-stage:has(.tvw){border:0;background:transparent}
+#rz-page .reel-nav[hidden]{display:none!important}
