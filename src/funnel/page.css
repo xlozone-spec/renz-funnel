@@ -2018,3 +2018,6 @@ body:has(#rz-page) .c-column:has(#rz-page)>.inner{padding-top:0!important;margin
 #rz-page .reel-track .tv.tvw .cap{position:static;background:none;padding:12px 2px 0;color:var(--graphite);text-align:center}
 #rz-page .reel-stage:has(.tvw){border:0;background:transparent}
 #rz-page .reel-nav[hidden]{display:none!important}
+
+#rz-page .reel-track .tv.tvw .cap{display:block!important;text-align:center!important;font:400 15px/22px var(--text);color:var(--graphite)}
+#rz-page .reel-track .tv.tvw .cap b{color:var(--brass);font-size:11px;margin-bottom:2px}
