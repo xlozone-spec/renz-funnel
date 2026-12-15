@@ -2785,7 +2785,7 @@
     /* ===================================================================== */
     var TESTIMONIALS = [                     /* {wistia|iframe|file, poster, who, what}. empty = the section never renders */
       {wistia:'kj1iu2mbcz', who:'Will Courtney', what:'Owner of a private members club'},
-      {audio:'ben-davis-testimonial.mp3', photo:'ben-davis.png', who:'Ben Davis', what:'',
+      {audio:'ben-davis-testimonial.mp3', photo:'ben-davis.png', who:'Ben Davis', what:'Co-founder of a marketing agency',
        caps:[[0, 1.6, "Before my call with Lorenzo,"], [1.6, 4.32, "My biggest struggle with clothing"], [4.32, 6.0, "things that suit me is,"], [6.0, 7.76, "I think I ordered the wrong colour"], [7.76, 9.12, "for one, the wrong sizing."], [9.12, 11.88, "I could never find anything that fits."], [11.92, 13.52, "And that's the only thing I tried before this,"], [13.52, 16.75, "was just watching videos online, on styling,"], [16.75, 18.82, "watching things on Instagram,"], [18.82, 21.55, "looking at carousels on Instagram."], [21.55, 24.59, "And then even when I followed videos"], [24.59, 27.3, "of people showing how to dress better,"], [27.3, 29.23, "because it was based on their body types,"], [29.23, 32.21, "it didn't really fit how I looked."], [32.21, 35.09, "So it was really useful to know my body shape,"], [35.09, 37.65, "the silhouette that would suit it,"], [37.65, 40.93, "and the colours I should be buying,"], [40.93, 44.97, "to match my skin tone and my hair."], [45.33, 47.77, "Working with Lorenzo was really good."], [47.8, 52.05, "There was a lot of detail in the setup form,"], [52.05, 55.16, "but you could tell he'd looked through it."], [55.16, 58.52, "He'd edited you in different clothes and colours"], [58.52, 60.62, "against your skin tone."], [60.62, 63.74, "You can tell he really knows what he's doing,"], [63.74, 66.66, "knows how to style someone well."], [66.78, 69.42, "Now every time I go into a clothes shop"], [69.42, 72.46, "or buy online, I know my sizing from his guide,"], [72.46, 75.22, "and I know the colours to look for."], [75.28, 78.0, "Anyone looking to get an idea"], [78.0, 82.0, "of what to buy should jump on a call with Lorenzo."]]}
     ];
 
@@ -4398,11 +4398,12 @@
         if(t.audio){
           return '<div class="tv tva"><div class="aud">'+
             '<img class="av" src="'+esc(ASSETS+t.photo)+'" alt="'+esc(t.who||'')+'" width="160" height="160" loading="lazy">'+
-            '<div class="aw"><b>'+esc(t.who||'')+'</b>'+(t.what?'<span>'+esc(t.what)+'</span>':'')+'</div>'+
+
             '<button type="button" class="ap" aria-label="Play '+esc(t.who||'')+'"><i></i></button>'+
             '<div class="ab"><i></i></div>'+
             '<p class="acap" aria-live="off"></p>'+
-            '<audio preload="metadata" src="'+esc(ASSETS+t.audio)+'"></audio></div></div>';
+            '<audio preload="metadata" src="'+esc(ASSETS+t.audio)+'"></audio></div>'+
+            ((t.who||t.what)?'<span class="cap"><b>'+esc(t.who||'')+'</b>'+esc(t.what||'')+'</span>':'')+'</div>';
         }
         return t.wistia ? '<div class="tv tvw"><div class="tvf">'+inner+'</div>'+cap+'</div>' : '<div class="tv">'+inner+cap+'</div>';
       }).join('');

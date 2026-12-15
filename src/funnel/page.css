@@ -2042,3 +2042,10 @@ body:has(#rz-page) .c-column:has(#rz-page)>.inner{padding-top:0!important;margin
 #rz-page .tva .ab{grid-area:bar;height:6px;border-radius:3px;background:rgba(244,241,234,.18);overflow:hidden;cursor:pointer}
 #rz-page .tva .ab i{display:block;height:100%;background:#E0B271;transform-origin:left;transform:scaleX(0);transition:transform .25s linear}
 #rz-page .tva .acap{grid-area:cap;margin:0;min-height:2.6em;text-align:center;font:700 16px/1.35 "DM Sans","Cabin",system-ui,sans-serif;color:#FFFFFF}
+
+/* Ben's card: photo, a play button, the bar, the captions; his name sits under it exactly like Will's */
+#rz-page .tva .aud{grid-template-columns:64px 1fr 52px;grid-template-areas:"av bar btn" "cap cap cap"}
+#rz-page .tva .ab{align-self:center}
+#rz-page .reel-track .tv.tva .cap{position:static;background:none;display:block!important;text-align:center!important;
+ padding:12px 2px 0;font:400 15px/22px var(--text);color:var(--graphite)}
+#rz-page .reel-track .tv.tva .cap b{display:block;font:600 11px/14px var(--micro);letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
