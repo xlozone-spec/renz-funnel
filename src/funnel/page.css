@@ -1964,3 +1964,30 @@ body:has(#rz-page) .c-column:has(#rz-page)>.inner{padding-top:0!important;margin
  #rz-page .hero .vid,#rz-page .hero .vid.fitted{
   max-width:min(880px,max(520px,calc((100svh - 500px) * 16 / 9)))}
 }
+
+/* ---------- VSL, 14 Dec 2026: rounded, own progress bar, tap for sound ---------- */
+#rz-page .hero .vid{border-radius:14px!important;overflow:hidden!important;background:transparent!important;border:0!important;
+ -webkit-mask-image:-webkit-radial-gradient(white,black);isolation:isolate}
+#rz-page .hero .vid wistia-player{border-radius:14px;overflow:hidden}
+#rz-page .hero .vid .rzvp{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:5;pointer-events:none;
+ background:rgba(255,255,255,.18);opacity:0;transition:opacity .5s ease}
+#rz-page .hero .vid .rzvp.on{opacity:1}
+#rz-page .hero .vid .rzvp i{display:block;height:100%;width:100%;background:#C79A5E;transform-origin:left;transform:scaleX(0);
+ transition:transform .25s linear}
+#rz-page .hero .vid .rzsnd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;
+ display:flex;align-items:center;gap:10px;padding:14px 20px;border:0;border-radius:999px;cursor:pointer;
+ background:rgba(21,19,15,.86);color:#F4F1EA;font:700 15px/1 "Cabin","Gill Sans",system-ui,sans-serif;
+ letter-spacing:.02em;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);animation:rzsnd 1.6s ease-in-out infinite}
+#rz-page .hero .vid .rzsnd[hidden]{display:none!important}
+#rz-page .hero .vid .rzsnd svg{width:22px;height:22px}
+@keyframes rzsnd{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
+
+/* the guarantee is signed with his own signature, written on left to right as it comes into view */
+#rz-page .sign img.ink-sig{display:block;width:min(260px,74%);height:auto;margin:0 0 2px -6px;
+ filter:invert(1) brightness(1.05);
+ -webkit-mask-image:linear-gradient(90deg,#000 0 45%,transparent 55% 100%);mask-image:linear-gradient(90deg,#000 0 45%,transparent 55% 100%);
+ -webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ -webkit-mask-position:100% 0;mask-position:100% 0;
+ transition:-webkit-mask-position 1.9s cubic-bezier(.45,.05,.35,1),mask-position 1.9s cubic-bezier(.45,.05,.35,1)}
+#rz-page .signed .sign img.ink-sig{-webkit-mask-position:0 0;mask-position:0 0}
+@media(prefers-reduced-motion:reduce){#rz-page .sign img.ink-sig{-webkit-mask-image:none;mask-image:none}}

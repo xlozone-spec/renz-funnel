@@ -293,3 +293,20 @@ body:has(#rz-upsell) .c-column:has(#rz-upsell)>.inner{padding-top:0!important;ma
  /* the argument reads down one column, not across two */
  #rz-upsell .say{column-count:1;max-width:640px;margin:var(--s7) auto 0}
 }
+
+/* ---------- VSL, 14 Dec 2026: rounded, own progress bar, tap for sound ---------- */
+#rz-upsell .film{border-radius:14px!important;overflow:hidden!important;background:transparent!important;border:0!important;
+ -webkit-mask-image:-webkit-radial-gradient(white,black);isolation:isolate}
+#rz-upsell .film wistia-player{border-radius:14px;overflow:hidden}
+#rz-upsell .film .rzvp{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:5;pointer-events:none;
+ background:rgba(255,255,255,.18);opacity:0;transition:opacity .5s ease}
+#rz-upsell .film .rzvp.on{opacity:1}
+#rz-upsell .film .rzvp i{display:block;height:100%;width:100%;background:#C79A5E;transform-origin:left;transform:scaleX(0);
+ transition:transform .25s linear}
+#rz-upsell .film .rzsnd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;
+ display:flex;align-items:center;gap:10px;padding:14px 20px;border:0;border-radius:999px;cursor:pointer;
+ background:rgba(21,19,15,.86);color:#F4F1EA;font:700 15px/1 "Cabin","Gill Sans",system-ui,sans-serif;
+ letter-spacing:.02em;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);animation:rzsnd 1.6s ease-in-out infinite}
+#rz-upsell .film .rzsnd[hidden]{display:none!important}
+#rz-upsell .film .rzsnd svg{width:22px;height:22px}
+@keyframes rzsnd{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
