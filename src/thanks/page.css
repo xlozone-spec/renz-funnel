@@ -328,11 +328,11 @@ body:has(#rz-thanks) .c-column:has(#rz-thanks)>.inner{padding-top:0!important;ma
 #rz-thanks .tick-head .vid{border-radius:14px!important;overflow:hidden!important;background:transparent!important;border:0!important;
  -webkit-mask-image:-webkit-radial-gradient(white,black);isolation:isolate}
 #rz-thanks .tick-head .vid wistia-player{border-radius:14px;overflow:hidden}
-#rz-thanks .tick-head .vid .rzvp{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:5;pointer-events:none;
- background:rgba(255,255,255,.18);opacity:0;transition:opacity .5s ease}
+#rz-thanks .tick-head .vid .rzvp{position:absolute;left:0;right:0;bottom:0;height:7px;z-index:5;pointer-events:none;
+ background:rgba(21,19,15,.45);opacity:0;transition:opacity .5s ease}
 #rz-thanks .tick-head .vid .rzvp.on{opacity:1}
-#rz-thanks .tick-head .vid .rzvp i{display:block;height:100%;width:100%;background:#C79A5E;transform-origin:left;transform:scaleX(0);
- transition:transform .25s linear}
+#rz-thanks .tick-head .vid .rzvp i{display:block;height:100%;width:100%;background:#E0B271;box-shadow:0 0 10px rgba(224,178,113,.7);transform-origin:left;transform:scaleX(0);
+ transition:transform .2s linear}
 #rz-thanks .tick-head .vid .rzsnd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;
  display:flex;align-items:center;gap:10px;padding:14px 20px;border:0;border-radius:999px;cursor:pointer;
  background:rgba(21,19,15,.86);color:#F4F1EA;font:700 15px/1 "Cabin","Gill Sans",system-ui,sans-serif;

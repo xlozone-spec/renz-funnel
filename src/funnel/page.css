@@ -1969,11 +1969,11 @@ body:has(#rz-page) .c-column:has(#rz-page)>.inner{padding-top:0!important;margin
 #rz-page .hero .vid{border-radius:14px!important;overflow:hidden!important;background:transparent!important;border:0!important;
  -webkit-mask-image:-webkit-radial-gradient(white,black);isolation:isolate}
 #rz-page .hero .vid wistia-player{border-radius:14px;overflow:hidden}
-#rz-page .hero .vid .rzvp{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:5;pointer-events:none;
- background:rgba(255,255,255,.18);opacity:0;transition:opacity .5s ease}
+#rz-page .hero .vid .rzvp{position:absolute;left:0;right:0;bottom:0;height:7px;z-index:5;pointer-events:none;
+ background:rgba(21,19,15,.45);opacity:0;transition:opacity .5s ease}
 #rz-page .hero .vid .rzvp.on{opacity:1}
-#rz-page .hero .vid .rzvp i{display:block;height:100%;width:100%;background:#C79A5E;transform-origin:left;transform:scaleX(0);
- transition:transform .25s linear}
+#rz-page .hero .vid .rzvp i{display:block;height:100%;width:100%;background:#E0B271;box-shadow:0 0 10px rgba(224,178,113,.7);transform-origin:left;transform:scaleX(0);
+ transition:transform .2s linear}
 #rz-page .hero .vid .rzsnd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;
  display:flex;align-items:center;gap:10px;padding:14px 20px;border:0;border-radius:999px;cursor:pointer;
  background:rgba(21,19,15,.86);color:#F4F1EA;font:700 15px/1 "Cabin","Gill Sans",system-ui,sans-serif;
@@ -1991,3 +1991,21 @@ body:has(#rz-page) .c-column:has(#rz-page)>.inner{padding-top:0!important;margin
  transition:-webkit-mask-position 1.9s cubic-bezier(.45,.05,.35,1),mask-position 1.9s cubic-bezier(.45,.05,.35,1)}
 #rz-page .signed .sign img.ink-sig{-webkit-mask-position:0 0;mask-position:0 0}
 @media(prefers-reduced-motion:reduce){#rz-page .sign img.ink-sig{-webkit-mask-image:none;mask-image:none}}
+
+/* the two at the order form, back from 13 Oct (restored 15 Dec 2026) */
+#rz-page .adds{list-style:none;margin:var(--s4) 0 0;border-top:max(1px,.055em) solid var(--ink)}
+#rz-page .adds li{display:grid;grid-template-columns:1fr auto;column-gap:var(--s3);
+ padding:var(--s4) 0;border-bottom:1px solid var(--hairline)}
+#rz-page .adds .askq{grid-column:1;display:block;font:italic 400 15px/23px var(--text);color:var(--brass)}
+#rz-page .adds h3{grid-column:1;margin-top:6px}
+#rz-page .adds p{grid-column:1/-1;margin-top:var(--s2);font:400 16px/25px var(--text);
+ color:var(--graphite);max-width:36ch}
+#rz-page .adds p b{color:var(--ink);font-weight:700}
+#rz-page .adds .p{grid-column:2;grid-row:1/3;align-self:start;text-align:right;white-space:nowrap;margin-top:2px}
+#rz-page .adds .p em{display:block;font:600 10px/1.5 var(--micro);letter-spacing:.18em;
+ text-transform:uppercase;color:var(--pencil);font-style:normal}
+#rz-page .adds .p b{display:block;margin-top:8px;font:400 22px/1 var(--text);color:var(--ink);
+ font-variant-numeric:tabular-nums lining-nums;font-weight:400}
+#rz-page .adds-note{margin:var(--s4) auto 0;max-width:34ch;font:400 15px/24px var(--text);
+ color:var(--graphite);text-align:center;text-wrap:balance}
+#rz-page .adds-note b{color:var(--ink);font-weight:700}

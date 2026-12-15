@@ -264,58 +264,59 @@
       vid.appendChild(pl);
       rzVsl(pl,vid);
       };
-    /* ---------- VSL behaviour (14 Dec 2026) ----------
-       Rounded player, no Wistia play bar, our own bar that runs quick early and eases off
-       (it shows for the first minute and whenever he pauses), and autoplay: with sound
-       where the browser allows it, otherwise muted with a big "tap for sound" that starts
-       the film again from the top with sound. Starts only once the film is on screen, so
-       nothing plays behind the quiz. */
+    /* ---------- VSL behaviour (15 Dec 2026) ----------
+       Rounded player, Wistia's own captions hidden (the film has its captions burned in),
+       no Wistia play bar, our own bar that moves as if the film were a minute long for the
+       first ten seconds and then fades out (back on pause), and autoplay with sound wherever
+       the browser allows it. Where it does not (every iPhone), Wistia starts it muted
+       rather than not at all. Starts only once the film is on screen, so nothing plays
+       behind the quiz. */
     function rzVsl(p, box){
       try{
         p.setAttribute('rounded-player','14');
         p.setAttribute('transparent-letterbox','true');
         p.setAttribute('play-bar-control','false');
         p.setAttribute('playback-rate-control','false');
-        p.setAttribute('playsinline','true');
         p.setAttribute('play-suspended-off-screen','false');
+        p.setAttribute('silent-autoplay','allow');
         var bar=document.createElement('div'); bar.className='rzvp'; bar.innerHTML='<i></i>';
-        var snd=document.createElement('button'); snd.type='button'; snd.className='rzsnd'; snd.hidden=true;
-        snd.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>Tap for sound</b>';
-        box.appendChild(bar); box.appendChild(snd);
+        box.appendChild(bar);
         var fill=bar.firstChild, playing=false, began=false, tried=false;
         function dur(){ var d=+p.duration; return d>0?d:0; }
         function now(){ var t=+p.currentTime; return t>0?t:0; }
-        function paint(){
-          var d=dur(), t=now();
-          if(d){ var x=Math.min(1,t/d); fill.style.transform='scaleX('+(1-Math.pow(1-x,2.6)).toFixed(4)+')'; }
-          bar.classList.toggle('on', began && ((playing && t<60) || !playing));
+        /* 1-(1-x)^k, with k set so ten seconds in reads as a sixth of the bar */
+        var K=0;
+        function shown(t,d){
+          if(!K){ var x10=Math.min(.5,10/d); K=Math.max(1,Math.log(1-1/6)/Math.log(1-x10)); }
+          return 1-Math.pow(1-Math.min(1,t/d),K);
         }
-        setInterval(paint,250);
+        function hideCaps(){
+          try{
+            var sr=p.shadowRoot; if(!sr || sr.getElementById('rz-nocap')) return;
+            var st=document.createElement('style'); st.id='rz-nocap';
+            st.textContent='.w-captions,.w-captions-window,.w-captions-box{display:none!important}';
+            sr.appendChild(st);
+          }catch(e){}
+        }
+        function paint(){
+          hideCaps();
+          var d=dur(), t=now();
+          if(d) fill.style.transform='scaleX('+shown(t,d).toFixed(4)+')';
+          bar.classList.toggle('on', began && ((playing && t<15) || !playing));
+        }
+        setInterval(paint,200);
         p.addEventListener('play',function(){ playing=true; began=true; paint(); });
         p.addEventListener('pause',function(){ playing=false; paint(); });
         p.addEventListener('ended',function(){ playing=false; paint(); });
-        function unmutedNow(){ if(!p.muted) snd.hidden=true; }
-        p.addEventListener('mute-change',unmutedNow);
-        p.addEventListener('volume-change',unmutedNow);
-        function quiet(){
-          try{ p.muted=true; var r=p.play(); if(r&&r.catch) r.catch(function(){}); }catch(e){}
-          snd.hidden=false;
-        }
         function start(){
           if(tried) return; tried=true;
-          try{
-            p.muted=false;
-            var r=p.play();
-            if(r && r.then) r.then(function(){ setTimeout(function(){ if(p.muted||!playing) quiet(); },700); }, quiet);
-            else setTimeout(function(){ if(p.muted||!playing) quiet(); },900);
-          }catch(e){ quiet(); }
+          try{ p.muted=false; p.play(); }catch(e){}
+          /* blocked outright (no silent fallback took over): play it muted rather than not at all */
+          setTimeout(function(){
+            try{ if(p.state!=='playing' && !began){ p.muted=true; p.play(); } }catch(e){}
+          },4000);
         }
-        snd.addEventListener('click',function(e){
-          e.preventDefault(); e.stopPropagation();
-          try{ p.currentTime=0; p.muted=false; p.volume=1; var r=p.play(); if(r&&r.catch) r.catch(function(){}); }catch(err){}
-          snd.hidden=true;
-        });
-        function ready(cb){ var n=0; (function w(){ if(dur()) cb(); else if(n++<120) setTimeout(w,250); })(); }
+        function ready(cb){ var n=0; (function w(){ hideCaps(); if(dur()) cb(); else if(n++<160) setTimeout(w,250); })(); }
         ready(function(){
           if(!('IntersectionObserver' in window)){ start(); return; }
           var io=new IntersectionObserver(function(es){
