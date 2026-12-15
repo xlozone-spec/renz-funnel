@@ -4416,16 +4416,20 @@
             var wjs=document.createElement('script'); wjs.src='https://fast.wistia.com/player.js'; wjs.async=true; document.head.appendChild(wjs);
           }
           [].forEach.call(track.querySelectorAll('wistia-player'),function(wp){
-            var tries=0;(function trimT(){
+            var OFFT=['captionsButton','captions','chaptersButton','chapters','wistiaLogo','logo'];
+            function trimNow(){
               try{
                 var sr=wp.shadowRoot;
                 if(sr && !sr.getElementById('rz-nocap')){ var st=document.createElement('style'); st.id='rz-nocap';
                   st.textContent='.w-captions-window,.w-captions-box,.w-captions-line{display:none!important}'; sr.appendChild(st); }
-                if(+wp.duration>0){ ['captionsButton','captions','chaptersButton','chapters','wistiaLogo','logo'].forEach(function(c){
-                  try{ var r=wp.disableControl(c); if(r&&r.catch) r.catch(function(){}); }catch(e){} }); if(tries<200){ tries+=20; } }
+                OFFT.forEach(function(c){ try{ var r=wp.disableControl(c); if(r&&r.catch) r.catch(function(){}); }catch(e){} });
               }catch(e){}
-              if(tries++<200) setTimeout(trimT,300);
+            }
+            var waited=0;(function untilReady(){
+              if(+wp.duration>0){ [0,800,2000,4000,8000,15000].forEach(function(ms){ setTimeout(trimNow,ms); }); return; }
+              if(waited++<240) setTimeout(untilReady,250);
             })();
+            wp.addEventListener('play',function(){ trimNow(); setTimeout(trimNow,600); });
           });
         }
       }catch(e){}
