@@ -2021,3 +2021,24 @@ body:has(#rz-page) .c-column:has(#rz-page)>.inner{padding-top:0!important;margin
 
 #rz-page .reel-track .tv.tvw .cap{display:block!important;text-align:center!important;font:400 15px/22px var(--text);color:var(--graphite)}
 #rz-page .reel-track .tv.tvw .cap b{color:var(--brass);font-size:11px;margin-bottom:2px}
+
+/* stories stacked: Will's film, then Ben's voice note */
+#rz-page .reel-track.stack{display:block;transform:none!important}
+#rz-page .reel-track.stack .tv{flex:none;width:100%}
+#rz-page .reel-track.stack .tv+.tv{margin-top:var(--s5)}
+#rz-page .reel-stage:has(.stack){border:0;background:transparent;overflow:visible}
+#rz-page .reel-track .tv.tva{aspect-ratio:auto;max-height:none;background:transparent;overflow:visible}
+#rz-page .tva .aud{display:grid;grid-template-columns:64px 1fr 52px;grid-template-areas:"av who btn" "bar bar bar" "cap cap cap";
+ column-gap:14px;row-gap:14px;align-items:center;padding:18px;border-radius:14px;background:#15130F;color:#F4F1EA}
+#rz-page .tva .av{grid-area:av;width:64px;height:64px;border-radius:50%;object-fit:cover;display:block}
+#rz-page .tva .aw{grid-area:who;min-width:0}
+#rz-page .tva .aw b{display:block;font:600 11px/1.4 var(--micro);letter-spacing:.16em;text-transform:uppercase;color:#C79A5E}
+#rz-page .tva .aw span{display:block;font:400 14px/20px var(--text);color:rgba(244,241,234,.75)}
+#rz-page .tva .ap{grid-area:btn;width:52px;height:52px;border-radius:50%;border:0;background:#F4F1EA;cursor:pointer;
+ display:grid;place-items:center;padding:0}
+#rz-page .tva .ap i{width:0;height:0;margin-left:4px;border-left:15px solid #15130F;border-top:9px solid transparent;border-bottom:9px solid transparent}
+#rz-page .tva .on .ap i,#rz-page .tva.on .ap i{margin:0;width:14px;height:16px;border:0;
+ background:linear-gradient(90deg,#15130F 0 5px,transparent 5px 9px,#15130F 9px 14px)}
+#rz-page .tva .ab{grid-area:bar;height:6px;border-radius:3px;background:rgba(244,241,234,.18);overflow:hidden;cursor:pointer}
+#rz-page .tva .ab i{display:block;height:100%;background:#E0B271;transform-origin:left;transform:scaleX(0);transition:transform .25s linear}
+#rz-page .tva .acap{grid-area:cap;margin:0;min-height:2.6em;text-align:center;font:700 16px/1.35 "DM Sans","Cabin",system-ui,sans-serif;color:#FFFFFF}
