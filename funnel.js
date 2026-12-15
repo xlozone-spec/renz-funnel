@@ -4648,13 +4648,14 @@
         p.setAttribute('playback-rate-control','false');
         p.setAttribute('play-suspended-off-screen','false');
         p.setAttribute('silent-autoplay','allow');
-        /* bare minimum on the player: the big play button, play/pause on the bar, settings */
+        /* bare minimum on the player: the big play button, then only full screen and
+           settings on the bar. Quality lives inside settings. */
         p.setAttribute('big-play-button','true');
-        p.setAttribute('play-pause-control','true');
+        p.setAttribute('play-pause-control','false');
         p.setAttribute('settings-control','true');
+        p.setAttribute('quality-control','true');
         p.setAttribute('volume-control','false');
-        p.setAttribute('fullscreen-control','false');
-        p.setAttribute('quality-control','false');
+        p.setAttribute('fullscreen-control','true');
         p.setAttribute('copy-link-and-thumbnail','false');
         var bar=document.createElement('div'); bar.className='rzvp'; bar.innerHTML='<i></i>';
         box.appendChild(bar);
@@ -4671,7 +4672,7 @@
           try{
             var sr=p.shadowRoot; if(!sr || sr.getElementById('rz-nocap')) return;
             var st=document.createElement('style'); st.id='rz-nocap';
-            st.textContent='.w-captions,.w-captions-window,.w-captions-box,[class*="w-captions"]{display:none!important}';
+            st.textContent='.w-captions,.w-captions-window,.w-captions-box,[class*="w-captions"],.w-wistia-logo,button[aria-label="Show captions menu"],button[aria-label="Open chapters"],.w-bottom-bar button[aria-label^="Pause"],.w-bottom-bar button[aria-label^="Play"]{display:none!important}';
             sr.appendChild(st);
           }catch(e){}
         }
