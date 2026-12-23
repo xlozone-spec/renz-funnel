@@ -888,6 +888,54 @@
       /* InitiateCheckout. "Reaching the order form" is him seeing it, not the page
          happening to contain one, so it waits for the thing to come into view. Once per
          visit: scrolling back up and down again is the same intent, not a second one. */
+      /* The order form, watched for two things.
+
+         One: the total he is looking at, bumps and code included, so the Purchase event can
+         say what he paid rather than always saying ninety nine.
+
+         Two: his discount. The builder throws the code away whenever a bump is ticked or
+         unticked, without a word, so a man at £49.50 who added a £29 list was shown £128.
+         If a code was on when a bump changed and it is gone afterwards, it is put back. A
+         code he takes off himself stays off, because no bump changed. */
+      RZ.watchOrder = function(){
+        var F='.c-order, [id^="one-step-order-"]';
+        var code='', since=0, tries=0, last=0;
+        function form(){ return document.querySelector(F); }
+        function onNow(f){
+          var t=f && f.querySelector('.coupon-code');
+          return t ? (t.getAttribute('title')||t.textContent||'').trim() : '';
+        }
+        document.addEventListener('change', function(ev){
+          try{
+            if(!ev.target || !ev.target.matches || !ev.target.matches(RZ.BUMP_SEL)) return;
+            var c=onNow(form());
+            if(c) code=c;
+            if(code){ since=Date.now(); tries=0; last=0; }
+          }catch(e){}
+        }, true);
+        setInterval(function(){
+          try{
+            var f=form(); if(!f) return;
+            var p=f.querySelector('.order-total .item-price');
+            var v=p ? parseFloat((p.textContent||'').replace(/[^\d.]/g,'')) : 0;
+            if(v>0 && window.RZPX) RZPX.paid(v);
+
+            if(!code) return;
+            var now=Date.now();
+            if(now-since>15000){ code=''; return; }
+            if(now-since<500 || now-last<2500 || tries>=3 || onNow(f)) return;
+            var box=f.querySelector('input[name="coupon_code"]');
+            if(!box || (box.value && box.value!==code)) return;   /* he is typing his own */
+            tries++; last=now;
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(box,code);
+            box.dispatchEvent(new Event('input',{bubbles:true}));
+            setTimeout(function(){
+              try{ var b=form().querySelector('.apply-coupon-btn'); if(b && !b.disabled) b.click(); }catch(e){}
+            },150);
+          }catch(e){}
+        }, 300);
+      };
+
       RZ.watchOrderFormSeen = function(){
         try{
           var el=document.querySelector('.c-order, [id^="one-step-order-"]');
@@ -1233,6 +1281,7 @@
         try{ RZ.watchBumps(); }catch(e){}
         try{ RZ.watchCheckout(); }catch(e){}
         try{ RZ.watchOrderFormSeen(); }catch(e){}
+        try{ RZ.watchOrder(); }catch(e){}
         var t=null;
         try{ t=document.querySelector(RZ.CAL_TRIGGER); }catch(e){}
         if(t){ t.style.position='absolute'; t.style.left='-9999px';

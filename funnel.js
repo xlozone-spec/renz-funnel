@@ -49,6 +49,10 @@
       fs.async = true; fs.src = 'https://connect.facebook.net/en_US/fbevents.js';
       (document.head || document.documentElement).appendChild(fs);
     }
+    /* The quiz rewrites the address on every answer, so he can come back to his place. Meta
+       watches the address and was counting each rewrite as a fresh PageView, sixteen or so
+       a man. This turns that off. The one PageView at the foot of this file still fires. */
+    window.fbq.disablePushState = true;
     window.fbq('init', META);
   }catch(e){}
 
@@ -88,6 +92,40 @@
         }
       }catch(e){}
       return true;
+    },
+
+    /* What the checkout said he was paying, kept by the sales page while the order form is
+       in front of him: bumps and codes included. Good for a day, then forgotten. */
+    paid: function(v){
+      try{ if (v > 0) localStorage.setItem('renz_total', JSON.stringify({v:v, t:Date.now()})); }catch(e){}
+    },
+
+    /* Purchase, for whichever page the order id turns up on first. The upsell page calls
+       this as well as the booking page, because the way out of the upsell used to drop the
+       order id and a man who said no there was never counted as having bought anything.
+       The first order id we see is the call, worth what the checkout said. A different one
+       after it, inside a day, is The Buyer. The order id is the event id every time, so the
+       same order seen on two pages, or sent from the server too, is one conversion. */
+    purchase: function(oid){
+      oid = String(oid || '');
+      if (!oid) return false;
+      function read(k){
+        try{
+          var o = JSON.parse(localStorage.getItem(k) || 'null');
+          return (o && Date.now() - o.t < 86400000) ? o : null;
+        }catch(e){ return null; }
+      }
+      var first = read('renz_order1'), value;
+      if (first && first.id !== oid) value = 199;
+      else {
+        var tot = read('renz_total');
+        value = (tot && tot.v > 0) ? tot.v : 99;
+        if (!first){
+          try{ localStorage.setItem('renz_order1', JSON.stringify({id:oid, t:Date.now()})); }catch(e){}
+        }
+      }
+      return window.RZPX.fire('Purchase', {value:value, currency:'GBP'},
+        {key:'rzpx_pur_' + oid, forever:true, id:oid});
     }
   };
 
@@ -984,6 +1022,54 @@
       /* InitiateCheckout. "Reaching the order form" is him seeing it, not the page
          happening to contain one, so it waits for the thing to come into view. Once per
          visit: scrolling back up and down again is the same intent, not a second one. */
+      /* The order form, watched for two things.
+
+         One: the total he is looking at, bumps and code included, so the Purchase event can
+         say what he paid rather than always saying ninety nine.
+
+         Two: his discount. The builder throws the code away whenever a bump is ticked or
+         unticked, without a word, so a man at £49.50 who added a £29 list was shown £128.
+         If a code was on when a bump changed and it is gone afterwards, it is put back. A
+         code he takes off himself stays off, because no bump changed. */
+      RZ.watchOrder = function(){
+        var F='.c-order, [id^="one-step-order-"]';
+        var code='', since=0, tries=0, last=0;
+        function form(){ return document.querySelector(F); }
+        function onNow(f){
+          var t=f && f.querySelector('.coupon-code');
+          return t ? (t.getAttribute('title')||t.textContent||'').trim() : '';
+        }
+        document.addEventListener('change', function(ev){
+          try{
+            if(!ev.target || !ev.target.matches || !ev.target.matches(RZ.BUMP_SEL)) return;
+            var c=onNow(form());
+            if(c) code=c;
+            if(code){ since=Date.now(); tries=0; last=0; }
+          }catch(e){}
+        }, true);
+        setInterval(function(){
+          try{
+            var f=form(); if(!f) return;
+            var p=f.querySelector('.order-total .item-price');
+            var v=p ? parseFloat((p.textContent||'').replace(/[^\d.]/g,'')) : 0;
+            if(v>0 && window.RZPX) RZPX.paid(v);
+
+            if(!code) return;
+            var now=Date.now();
+            if(now-since>15000){ code=''; return; }
+            if(now-since<500 || now-last<2500 || tries>=3 || onNow(f)) return;
+            var box=f.querySelector('input[name="coupon_code"]');
+            if(!box || (box.value && box.value!==code)) return;   /* he is typing his own */
+            tries++; last=now;
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(box,code);
+            box.dispatchEvent(new Event('input',{bubbles:true}));
+            setTimeout(function(){
+              try{ var b=form().querySelector('.apply-coupon-btn'); if(b && !b.disabled) b.click(); }catch(e){}
+            },150);
+          }catch(e){}
+        }, 300);
+      };
+
       RZ.watchOrderFormSeen = function(){
         try{
           var el=document.querySelector('.c-order, [id^="one-step-order-"]');
@@ -1329,6 +1415,7 @@
         try{ RZ.watchBumps(); }catch(e){}
         try{ RZ.watchCheckout(); }catch(e){}
         try{ RZ.watchOrderFormSeen(); }catch(e){}
+        try{ RZ.watchOrder(); }catch(e){}
         var t=null;
         try{ t=document.querySelector(RZ.CAL_TRIGGER); }catch(e){}
         if(t){ t.style.position='absolute'; t.style.left='-9999px';

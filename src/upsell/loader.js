@@ -241,6 +241,16 @@
       /* where a man goes when he says no. He has already paid for the call, so this must
          never be a dead end. */
       var SKIP = 'https://lorenzosegor.com/thank-you';
+      /* The checkout hands the order id over in the address. Count the sale here, where every
+         buyer lands, and carry the id through the way out so the booking page has it too. */
+      try{
+        var qs = new URLSearchParams(location.search);
+        var oid = (qs.get('order_id') || qs.get('orderId') || '').replace(/[^A-Za-z0-9_\-]/g, '');
+        if (oid){
+          SKIP += '?order_id=' + encodeURIComponent(oid);
+          if (window.RZPX) RZPX.purchase(oid);
+        }
+      }catch(e){}
       var MEDIA = 'qm8oosb1jf';             /* Wistia id for The Buyer film */
 
       function form(){

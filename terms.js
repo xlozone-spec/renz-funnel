@@ -49,6 +49,10 @@
       fs.async = true; fs.src = 'https://connect.facebook.net/en_US/fbevents.js';
       (document.head || document.documentElement).appendChild(fs);
     }
+    /* The quiz rewrites the address on every answer, so he can come back to his place. Meta
+       watches the address and was counting each rewrite as a fresh PageView, sixteen or so
+       a man. This turns that off. The one PageView at the foot of this file still fires. */
+    window.fbq.disablePushState = true;
     window.fbq('init', META);
   }catch(e){}
 
@@ -88,6 +92,40 @@
         }
       }catch(e){}
       return true;
+    },
+
+    /* What the checkout said he was paying, kept by the sales page while the order form is
+       in front of him: bumps and codes included. Good for a day, then forgotten. */
+    paid: function(v){
+      try{ if (v > 0) localStorage.setItem('renz_total', JSON.stringify({v:v, t:Date.now()})); }catch(e){}
+    },
+
+    /* Purchase, for whichever page the order id turns up on first. The upsell page calls
+       this as well as the booking page, because the way out of the upsell used to drop the
+       order id and a man who said no there was never counted as having bought anything.
+       The first order id we see is the call, worth what the checkout said. A different one
+       after it, inside a day, is The Buyer. The order id is the event id every time, so the
+       same order seen on two pages, or sent from the server too, is one conversion. */
+    purchase: function(oid){
+      oid = String(oid || '');
+      if (!oid) return false;
+      function read(k){
+        try{
+          var o = JSON.parse(localStorage.getItem(k) || 'null');
+          return (o && Date.now() - o.t < 86400000) ? o : null;
+        }catch(e){ return null; }
+      }
+      var first = read('renz_order1'), value;
+      if (first && first.id !== oid) value = 199;
+      else {
+        var tot = read('renz_total');
+        value = (tot && tot.v > 0) ? tot.v : 99;
+        if (!first){
+          try{ localStorage.setItem('renz_order1', JSON.stringify({id:oid, t:Date.now()})); }catch(e){}
+        }
+      }
+      return window.RZPX.fire('Purchase', {value:value, currency:'GBP'},
+        {key:'rzpx_pur_' + oid, forever:true, id:oid});
     }
   };
 

@@ -375,8 +375,7 @@
       var el=RZT.id('ticket-no'); if(!el) return;
       var oid = orderIdFromUrl();
       if(oid){
-        try{ if(window.RZPX) RZPX.fire('Purchase', {value:99, currency:'GBP'},
-              {key:'rzpx_pur_'+String(oid), forever:true, id:String(oid)}); }catch(e){}
+        try{ if(window.RZPX) RZPX.purchase(oid); }catch(e){}
       }
       var id = oid||qp('transaction_id')||qp('payment_id');
       if(!id) return;
