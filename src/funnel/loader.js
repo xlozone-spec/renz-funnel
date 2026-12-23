@@ -585,9 +585,47 @@
          sales page. The deadline is stored, so closing the tab and coming back tomorrow
          does not hand him a fresh fifteen minutes: expired is expired.
          The bar is a child of #rz-page, which is hidden for the whole quiz, so there is no
-         way for it to appear on a quiz screen. The coupon field on the order form is left
-         alone either way: we stop advertising the code, we do not police it. */
-      var ACT_KEY='rz_act_end', ACT_WINDOW=15*60*1000;
+         way for it to appear on a quiz screen. The bar says the code is gone for good at
+         zero, so at zero the order form stops taking it as well: see RZ.closeCode. */
+      var ACT_KEY='rz_act_end', ACT_WINDOW=15*60*1000, ACT_CODE='ACTION', actEnd=0;
+      RZ.codeClosed = function(){
+        var e=actEnd;
+        try{ e=+localStorage.getItem(ACT_KEY)||e; }catch(x){}
+        return e>0 && Date.now()>=e;      /* a man who was never shown the timer has not run out of it */
+      };
+      /* Refuses the code once his fifteen minutes are up. Only a press of his own is
+         refused: a code he put on in time stays on, and watchOrder may still put it back
+         after a bump changes, because the price must not jump while he is paying. */
+      RZ.closeCode = function(){
+        var F='.c-order, [id^="one-step-order-"]';
+        function refuse(ev, form){
+          var box=form && form.querySelector('input[name="coupon_code"]');
+          if(!box || (box.value||'').trim().toUpperCase()!==ACT_CODE || !RZ.codeClosed()) return;
+          ev.preventDefault(); ev.stopImmediatePropagation();
+          var note=form.querySelector('.rz-closed');
+          if(!note){
+            note=document.createElement('p');
+            note.className='rz-closed'; note.setAttribute('role','status');
+            var row=box.parentNode;
+            while(row.parentNode && row.parentNode!==form && !row.querySelector('.apply-coupon-btn')) row=row.parentNode;
+            row.parentNode.insertBefore(note,row.nextSibling);
+          }
+          note.textContent='Your 15 minutes are up, so ACTION has closed.';
+        }
+        document.addEventListener('click', function(ev){
+          try{
+            if(!ev.isTrusted || !ev.target.closest) return;
+            var b=ev.target.closest('.apply-coupon-btn');
+            if(b) refuse(ev, b.closest(F));
+          }catch(e){}
+        }, true);
+        document.addEventListener('keydown', function(ev){
+          try{
+            if(ev.key==='Enter' && ev.target.matches && ev.target.matches('input[name="coupon_code"]'))
+              refuse(ev, ev.target.closest(F));
+          }catch(e){}
+        }, true);
+      };
       RZ.actionBar = function(){
         /* The ACTION code belongs to the man who has just finished the quiz, on the step
            that carries it. The second step exists so that every follow up email lands him
@@ -605,6 +643,7 @@
           if(v && +v>0) end=+v;
           else { end=Date.now()+ACT_WINDOW; localStorage.setItem(ACT_KEY,String(end)); }
         }catch(e){ end=Date.now()+ACT_WINDOW; }   /* private window: show it, never throw */
+        actEnd=end;
         if(Date.now()>=end){ bar.parentNode&&bar.parentNode.removeChild(bar); return; }
         bar.hidden=false;
         var t=null;
@@ -1281,7 +1320,7 @@
         try{ RZ.watchBumps(); }catch(e){}
         try{ RZ.watchCheckout(); }catch(e){}
         try{ RZ.watchOrderFormSeen(); }catch(e){}
-        try{ RZ.watchOrder(); }catch(e){}
+        try{ RZ.watchOrder(); RZ.closeCode(); }catch(e){}
         var t=null;
         try{ t=document.querySelector(RZ.CAL_TRIGGER); }catch(e){}
         if(t){ t.style.position='absolute'; t.style.left='-9999px';

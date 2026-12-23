@@ -618,6 +618,8 @@ html.rz-lock,html.rz-lock body{overflow:hidden!important;height:100%!important;
 [id^="one-step-order-"] input[type="tel"]{
   border-radius:0!important;border-color:#D8D2C4!important;
   background:#FBF9F4!important;color:#20211F!important}
+.rz-closed{margin:8px 0 0!important;color:#8A3B2E!important;font-size:14px!important;line-height:1.4!important;
+  font-family:"Cabin","Gill Sans","Gill Sans MT",system-ui,sans-serif!important}
 /* iPhone Safari zooms the whole page in when a box under 16px is tapped, and leaves it
    zoomed. The builder ships these at 14px, so every text box on the checkout is 16px. */
 .container-order-form-two-step input[type="text"],
