@@ -618,6 +618,27 @@ html.rz-lock,html.rz-lock body{overflow:hidden!important;height:100%!important;
 [id^="one-step-order-"] input[type="tel"]{
   border-radius:0!important;border-color:#D8D2C4!important;
   background:#FBF9F4!important;color:#20211F!important}
+/* iPhone Safari zooms the whole page in when a box under 16px is tapped, and leaves it
+   zoomed. The builder ships these at 14px, so every text box on the checkout is 16px. */
+.container-order-form-two-step input[type="text"],
+.container-order-form-two-step input[type="email"],
+.container-order-form-two-step input[type="tel"],
+.container-order-form-two-step input[type="number"],
+.c-order input[type="text"],
+.c-order input[type="email"],
+.c-order input[type="tel"],
+.c-order input[type="number"],
+[id^="one-step-order-"] input[type="text"],
+[id^="one-step-order-"] input[type="email"],
+[id^="one-step-order-"] input[type="tel"],
+[id^="one-step-order-"] input[type="number"],
+.container-order-form-two-step select,
+.container-order-form-two-step textarea,
+.c-order select,
+.c-order textarea,
+[id^="one-step-order-"] select,
+[id^="one-step-order-"] textarea{
+  font-size:16px!important}
 .container-order-form-two-step input:focus,[id^="one-step-order-"] input:focus{
   border-color:#8A6A3B!important;outline:none!important;
   box-shadow:0 0 0 2px rgba(138,106,59,.18)!important}
