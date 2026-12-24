@@ -690,6 +690,7 @@
           x.appendChild(document.createTextNode('\u00D7'));
           var fr = document.createElement('iframe');
           fr.id = 'rz-cal-frame';
+          fr.setAttribute('data-clarity-mask','true');   /* its address carries his name and email */
           fr.setAttribute('title','Book your Style Solve call');
           fr.setAttribute('scrolling','yes');
           pn.appendChild(x); pn.appendChild(fr);
@@ -1602,6 +1603,8 @@
 
     /* his name, his count and his own goal, dropped into any headline that asks for them.
        nothing here invents anything: every token is something he has already told us. */
+    /* his name on the page, but blanked in the Clarity recordings before it leaves his browser */
+    function hid(n){ return '<span data-clarity-mask="true">'+esc(n)+'</span>'; }
     function tok(t){
       if(!t || t.indexOf('{')<0) return t;
       var fn=(S.name||'').trim().split(' ')[0];
@@ -1609,8 +1612,8 @@
       var b=SAID.block[(S.a.block&&S.a.block.v)||'fit']||'';
       var n=(S.a.own&&S.a.own.v)||70;
       return t.replace(/\{N\}/g,n)
-              .replace(/\{NAME\}/g,fn?esc(fn):'')
-              .replace(/\{CAP\}/g,fn?esc(fn):'You')
+              .replace(/\{NAME\}/g,fn?hid(fn):'')
+              .replace(/\{CAP\}/g,fn?hid(fn):'You')
               .replace(/\{GOAL\}/g,g)
               .replace(/\{BLOCK\}/g,b)
               .replace(/\s{2,}/g,' ').replace(/^\s*,\s*/,'');
@@ -2034,7 +2037,7 @@
         var fn0=(S.name||'').trim().split(' ')[0];
         var knew=(S.a.room&&S.a.room.v)===1;   /* he has just told us whether he knows */
         sc.innerHTML='<div class="gap"></div>'+
-          '<h2 class="mid rise">'+(fn0?esc(fn0)+', ':'')+(knew
+          '<h2 class="mid rise">'+(fn0?hid(fn0)+', ':'')+(knew
             ? 'the people in a room see more of you than you think they do.'
             : 'the people in a room see more of you than a mirror ever has.')+'</h2>'+
           '<p class="sub mid rise mt2" style="animation-delay:.25s">'+
@@ -2299,7 +2302,7 @@
         sc.innerHTML='<div class="gap"></div>'+
           '<h2 class="mid rise">'+g1+'</h2>'+
           '<p class="sub mid rise mt2" style="animation-delay:.25s">'+
-            (first?esc(first)+', you':'You')+(C1.own<25 ? ' don\u2019t need a bigger closet. '
+            (first?hid(first)+', you':'You')+(C1.own<25 ? ' don\u2019t need a bigger closet. '
             : ' don\u2019t need more than the '+C1.own+' you already have. ')+
             'You need a closet chosen on purpose, for your body and for the way you want to be read, '+
             'where every piece works with every other piece.</p>'+
@@ -2678,7 +2681,7 @@
 
       sc.innerHTML=
        '<div class="gap topgap"></div>'+
-       '<p class="eyeb">'+(first?esc(first)+', your':'Your')+' closet score is</p>'+
+       '<p class="eyeb">'+(first?hid(first)+', your':'Your')+' closet score is</p>'+
        '<div class="dial"><svg viewBox="0 0 196 196" aria-hidden="true">'+
          '<circle cx="98" cy="98" r="84" fill="none" stroke="#F4F4F7" stroke-width="15"/>'+
          '<circle id="arc" cx="98" cy="98" r="84" fill="none" stroke="#B8912A" stroke-width="15" '+

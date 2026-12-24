@@ -16,6 +16,7 @@
 (function(){
   var META = '1148480488092091';
   var GA4  = 'G-JL4LTGKXY2';
+  var CLARITY = 'zy5qfjoirg';
 
   /* An event that has already happened must never happen twice. The store
      matters: a thing that is true forever, like a man having bought order
@@ -66,6 +67,20 @@
     window.gtag('config', GA4);
   }catch(e){}
 
+  /* Microsoft Clarity: recordings and heatmaps of what men do on each page.
+     No consent signal is sent, so for UK and EEA visitors Clarity sets no
+     cookies. When there is a cookie banner, its yes calls clarity('consentv2').
+     Clarity never records what is typed into a box. Anywhere we print his name,
+     or put it in a link, carries data-clarity-mask="true": keep doing that. */
+  try{
+    if (!window.clarity){
+      window.clarity = function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+      var cs = document.createElement('script');
+      cs.async = true; cs.src = 'https://www.clarity.ms/tag/' + CLARITY;
+      (document.head || document.documentElement).appendChild(cs);
+    }
+  }catch(e){}
+
   /* GA4 will not take Meta's names, so each one is said twice, once in each
      language. Anything without a GA4 equivalent goes through under its own
      name rather than being forced into a standard one it does not fit. */
@@ -82,6 +97,7 @@
       var id = opts.id || rid();
       params = params || {};
       try{ window.fbq('track', name, params, {eventID: id}); }catch(e){}
+      try{ window.clarity('event', name); }catch(e){}
       try{
         var g = GA_NAME[name];
         if (g){

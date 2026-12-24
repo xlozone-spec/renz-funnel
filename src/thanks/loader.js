@@ -563,6 +563,7 @@
         }catch(e){}
 
         var frame = document.createElement('iframe');
+        frame.setAttribute('data-clarity-mask','true');   /* the address carries his name and email */
         frame.src = url;
         frame.title = 'Pick a time for your Style Solve call';
         frame.setAttribute('scrolling','no');
